@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Pretty Janen 🫶🏻</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 228, 242, 0.96) 0%, transparent 45%),
+        radial-gradient(circle at 18% 78%, rgba(244, 114, 182, 0.42) 0%, transparent 50%),
+        radial-gradient(circle at 82% 72%, rgba(192, 132, 252, 0.36) 0%, transparent 50%),
+        linear-gradient(170deg, #ffe4f1 0%, #fbcfe8 48%, #f9a8d4 100%);
+      color: #4a1936;
+      position: relative;
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 16px 30px;
+      z-index: 10;
+      perspective: 1200px;
+      overflow-y: auto;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: fadeScreen 0.55s ease forwards;
+    }
+
+    @keyframes fadeScreen {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .header-box {
+      text-align: center;
+      z-index: 20;
+      max-width: 460px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #f472b6;
+      color: #be185d;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      box-shadow: 0 6px 16px rgba(190, 24, 93, 0.14);
+    }
+
+    .title-3d {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.45rem, 5vw, 2.15rem);
+      color: #9d174d;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.95);
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #be185d;
+      margin-top: 4px;
+    }
+
+    /* SCREEN 1: 3D GROWING HEART + BURSTING 3D TULIPS */
+    .heart-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .heart-3d-btn {
+      position: relative;
+      z-index: 25;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transform: scale(0.55);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 16px 26px rgba(190, 24, 93, 0.42));
+    }
+
+    .heart-3d-btn:active {
+      filter: drop-shadow(0 8px 14px rgba(190, 24, 93, 0.55));
+    }
+
+    .heart-3d-core {
+      width: 150px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: heartIdle3D 2.8s ease-in-out infinite;
+    }
+
+    @keyframes heartIdle3D {
+      0%, 100% { transform: rotateY(-12deg) rotateX(6deg); }
+      50% { transform: rotateY(12deg) rotateX(-6deg); }
+    }
+
+    .progress-wrap {
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      z-index: 20;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #f472b6;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f472b6, #db2777);
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      color: #9d174d;
+    }
+
+    /* Bursting 3D Tulip Particle */
+    .tulip-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 30;
+      transform-style: preserve-3d;
+      animation: tulipFlyOut 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes tulipFlyOut {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.35) rotateZ(0deg) rotateY(0deg);
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.18) rotateZ(var(--rot)) rotateY(320deg);
+      }
+    }
+
+    /* SCREEN 2: THREE 3D ENVELOPES */
+    .envelopes-grid {
+      width: 100%;
+      max-width: 460px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 14px 0;
+      z-index: 20;
+    }
+
+    .envelope-3d-card {
+      background: linear-gradient(145deg, #fff5fa 0%, #fbcfe8 100%);
+      border: 2px solid #ec4899;
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      box-shadow:
+        0 12px 24px rgba(190, 24, 93, 0.2),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+    }
+
+    .envelope-3d-card:hover {
+      transform: translateY(-4px) rotateX(6deg);
+    }
+
+    .envelope-3d-card.opened {
+      background: linear-gradient(145deg, #fdf2f8 0%, #f5d0fe 100%);
+      border-color: #a855f7;
+    }
+
+    .env-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .env-icon-3d {
+      font-size: 2.3rem;
+      filter: drop-shadow(0 6px 10px rgba(190, 24, 93, 0.28));
+    }
+
+    .env-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      color: #831843;
+    }
+
+    .env-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #be185d;
+    }
+
+    .env-status {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      background: #ffffff;
+      color: #be185d;
+      border: 1.5px solid #f472b6;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .magic-next-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ec4899, #9333ea);
+      border: 3px solid #ffffff;
+      border-radius: 999px;
+      padding: 13px 28px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(147, 51, 234, 0.35);
+      display: none;
+      animation: pulseBtn 1.5s infinite ease-in-out;
+    }
+
+    .magic-next-btn.ready {
+      display: inline-block;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* FAIRY MAGIC OVERLAY */
+    .fairy-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 241, 248, 0.92), rgba(244, 114, 182, 0.85));
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .fairy-overlay.active {
+      display: flex;
+    }
+
+    .fairy-swarm-item {
+      position: fixed;
+      font-size: 2.6rem;
+      pointer-events: none;
+      filter: drop-shadow(0 0 14px #fde047);
+      animation: fairySwirl 2.4s ease-in-out forwards;
+    }
+
+    @keyframes fairySwirl {
+      0% { opacity: 0; transform: scale(0.3) rotateY(0deg); }
+      30% { opacity: 1; transform: scale(1.2) rotateY(180deg); }
+      80% { opacity: 1; transform: translate(var(--fx), var(--fy)) scale(1.05) rotateY(360deg); }
+      100% { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(0.7); }
+    }
+
+    .fairy-banner-text {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: #831843;
+      text-align: center;
+      z-index: 65;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: 2px solid #f472b6;
+      box-shadow: 0 10px 28px rgba(190, 24, 93, 0.25);
+    }
+
+    /* SCREEN 3: 9-PHOTO 3D GALLERY + BOUQUET + SIDE ENVELOPE */
+    #screen3 {
+      justify-content: flex-start;
+      gap: 14px;
+      padding-bottom: 120px;
+    }
+
+    .photo-grid-9 {
+      width: 100%;
+      max-width: 480px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      z-index: 20;
+      perspective: 900px;
+    }
+
+    .photo-frame-3d {
+      aspect-ratio: 3 / 4;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 5px 5px 16px;
+      box-shadow: 0 10px 20px rgba(131, 24, 67, 0.22);
+      border: 1.5px solid #f9a8d4;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-frame-3d:nth-child(odd) {
+      transform: rotateZ(-1.5deg);
+    }
+
+    .photo-frame-3d:nth-child(even) {
+      transform: rotateZ(1.5deg);
+    }
+
+    .photo-frame-3d:hover {
+      transform: scale(1.06) rotateZ(0deg);
+      z-index: 25;
+    }
+
+    .photo-frame-3d img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fce7f3, #f5d0fe);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #9d174d;
+    }
+
+    /* Bottom Bouquet + Side Envelope */
+    .bouquet-stage {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+      margin-top: 6px;
+      z-index: 20;
+    }
+
+    .bouquet-3d-wrap {
+      transform-style: preserve-3d;
+      animation: bouquetSway 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 14px 22px rgba(190, 24, 93, 0.3));
+    }
+
+    @keyframes bouquetSway {
+      0%, 100% { transform: rotateZ(-3deg) rotateY(-8deg); }
+      50% { transform: rotateZ(3deg) rotateY(8deg); }
+    }
+
+    .side-envelope-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 22px;
+      z-index: 40;
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      border-radius: 20px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(190, 24, 93, 0.42);
+      animation: sideBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes sideBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .side-envelope-btn span.env-ico {
+      font-size: 1.65rem;
+    }
+
+    .side-envelope-btn span.env-lbl {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+    }
+
+    /* Message Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(74, 25, 54, 0.58);
+      backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeScreen 0.28s ease;
+    }
+
+    .letter-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, #fffdfd 0%, #fff0f7 100%);
+      border: 3px solid #f472b6;
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 48px rgba(74, 25, 54, 0.35);
+      color: #4a1936;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: #fce7f3;
+      border: 1.5px solid #f472b6;
+      color: #be185d;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .modal-msg-text {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      font-weight: 600;
+      color: #4a1936;
+      margin-bottom: 18px;
+      white-space: pre-line;
+    }
+
+    .modal-close-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      color: #ffffff;
+      border: none;
+      border-radius: 15px;
+      padding: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    /* Ambient Floating Fairies in Background */
+    .bg-fairy {
+      position: fixed;
+      pointer-events: none;
+      z-index: 4;
+      font-size: 1.65rem;
+      filter: drop-shadow(0 6px 12px rgba(244, 114, 182, 0.45));
+      animation: bgFairyDrift var(--dur, 11s) ease-in-out infinite;
+    }
+
+    @keyframes bgFairyDrift {
+      0%, 100% { transform: translate(0, 0) rotateY(-15deg); }
+      50% { transform: translate(45px, -45px) rotateY(15deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: GROWING 3D HEART + BURSTING TULIPS (10 PRESSES) -->
+  <section class="screen active" id="screen1">
+    <header class="header-box">
+      <div class="badge-pill">🎂 Special Birthday Surprise</div>
+      <h1 class="title-3d">Happy Birthday Pretty Janen 🫶🏻</h1>
+      <p class="subtitle">Pindutin ang 3D heart nang 10 beses para lumaki at mamulaklak ng tulips!</p>
+    </header>
+
+    <div class="heart-stage">
+      <button type="button" class="heart-3d-btn" id="heartBtn" aria-label="Press Heart">
+        <div class="heart-3d-core">
+          <svg width="150" height="150" viewBox="0 0 160 160" fill="none">
+            <defs>
+              <radialGradient id="heart3DGrad" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#ffd1e8" />
+                <stop offset="45%" stop-color="#f43f5e" />
+                <stop offset="100%" stop-color="#9d174d" />
+              </radialGradient>
+            </defs>
+            <path d="M80 142 C80 142 18 98 18 52 C18 30 35 16 54 16 C67 16 76 23 80 32 C84 23 93 16 106 16 C125 16 142 30 142 52 C142 98 80 142 80 142 Z" fill="url(#heart3DGrad)" stroke="#ffffff" stroke-width="3" />
+            <ellipse cx="52" cy="40" rx="14" ry="8" transform="rotate(-28 52 40)" fill="#ffffff" opacity="0.55" />
+          </svg>
+        </div>
+      </button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">Presses: 0 / 10 🌷</div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: THREE 3D ENVELOPES -->
+  <section class="screen" id="screen2">
+    <header class="header-box">
+      <div class="badge-pill">💌 3 Birthday Envelopes</div>
+      <h1 class="title-3d">Pumili ng Envelope, Pretty Janen</h1>
+      <p class="subtitle">Buksan ang tatlong envelope para mabasa lahat ng mensahe para sa'yo</p>
+    </header>
+
+    <div class="envelopes-grid">
+      <div class="envelope-3d-card" data-env="1">
+        <div class="env-left">
+          <div class="env-icon-3d">💌</div>
+          <div>
+            <div class="env-title">Envelope 1</div>
+            <div class="env-sub">Birthday Wish &amp; Prayer</div>
+          </div>
+        </div>
+        <span class="env-status" id="statusEnv1">Open</span>
+      </div>
+
+      <div class="envelope-3d-card" data-env="2">
+        <div class="env-left">
+          <div class="env-icon-3d">💖</div>
+          <div>
+            <div class="env-title">Envelope 2</div>
+            <div class="env-sub">Para kay Janen Putot hahaha</div>
+          </div>
+        </div>
+        <span class="env-status" id="statusEnv2">Open</span>
+      </div>
+
+      <div class="envelope-3d-card" data-env="3">
+        <div class="env-left">
+          <div class="env-icon-3d">✨</div>
+          <div>
+            <div class="env-title">Envelope 3</div>
+            <div class="env-sub">Your Birthday Wish</div>
+          </div>
+        </div>
+        <span class="env-status" id="statusEnv3">Open</span>
+      </div>
+    </div>
+
+    <button type="button" class="magic-next-btn" id="summonFairiesBtn">🧚‍♀️ Next: Fairy Magic Surprise ✨</button>
+  </section>
+
+  <!-- FAIRY SWARM MAGIC TRANSITION -->
+  <div class="fairy-overlay" id="fairyOverlay">
+    <div class="fairy-banner-text">🧚‍♀️✨ Fairies Casting Birthday Magic... ✨🧚‍♀️</div>
+  </div>
+
+  <!-- SCREEN 3: 9 PICTURES + 3D TULIPS BOUQUET + SIDE ENVELOPE -->
+  <section class="screen" id="screen3">
+    <header class="header-box">
+      <div class="badge-pill">📸 Pretty Janen Gallery</div>
+      <h1 class="title-3d">Happy Birthday Pretyy Janen 🫶🏻</h1>
+      <p class="subtitle">Siyam na paboritong shots + bouquet of tulips para sa'yo</p>
+    </header>
+
+    <div class="photo-grid-9" id="photoGrid9"></div>
+
+    <!-- 3D Pink Tulips Bouquet at the Bottom -->
+    <div class="bouquet-stage">
+      <div class="bouquet-3d-wrap">
+        <svg width="240" height="210" viewBox="0 0 260 230" fill="none">
+          <defs>
+            <linearGradient id="wrapPaper" x1="50" y1="95" x2="210" y2="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff1f2" />
+              <stop offset="100%" stop-color="#fbcfe8" />
+            </linearGradient>
+            <linearGradient id="petalMain" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f9a8d4" />
+              <stop offset="55%" stop-color="#ec4899" />
+              <stop offset="100%" stop-color="#be185d" />
+            </linearGradient>
+          </defs>
+          <!-- Bouquet Back Cone -->
+          <polygon points="55,95 205,95 130,222" fill="#f472b6" opacity="0.55" />
+          <!-- Stems & Leaves -->
+          <path d="M90 65 L125 165 M112 52 L130 165 M132 45 L130 165 M152 55 L133 165 M172 68 L136 165" stroke="#16a34a" stroke-width="5" stroke-linecap="round" />
+          <path d="M78 105 C62 82 88 74 102 98 Z" fill="#22c55e" />
+          <path d="M182 105 C198 82 172 74 158 98 Z" fill="#4ade80" />
+          <!-- 5 3D Tulips in Bouquet -->
+          <g transform="translate(72,32)">
+            <path d="M0 10 C0 32 10 42 18 42 C26 42 36 32 36 10 L26 20 L18 6 L10 20 Z" fill="url(#petalMain)" stroke="#fff" stroke-width="1.5" />
+          </g>
+          <g transform="translate(96,18)">
+            <path d="M0 10 C0 32 10 42 18 42 C26 42 36 32 36 10 L26 20 L18 6 L10 20 Z" fill="url(#petalMain)" stroke="#fff" stroke-width="1.5" />
+          </g>
+          <g transform="translate(115,12)">
+            <path d="M0 10 C0 34 11 45 20 45 C29 45 40 34 40 10 L29 21 L20 5 L11 21 Z" fill="url(#petalMain)" stroke="#fff" stroke-width="1.8" />
+          </g>
+          <g transform="translate(138,20)">
+            <path d="M0 10 C0 32 10 42 18 42 C26 42 36 32 36 10 L26 20 L18 6 L10 20 Z" fill="url(#petalMain)" stroke="#fff" stroke-width="1.5" />
+          </g>
+          <g transform="translate(158,34)">
+            <path d="M0 10 C0 32 10 42 18 42 C26 42 36 32 36 10 L26 20 L18 6 L10 20 Z" fill="url(#petalMain)" stroke="#fff" stroke-width="1.5" />
+          </g>
+          <!-- Front Wrapping Paper -->
+          <polygon points="48,96 130,132 212,96 130,224" fill="url(#wrapPaper)" stroke="#f472b6" stroke-width="2" />
+          <!-- Ribbon Bow -->
+          <circle cx="130" cy="156" r="10" fill="#db2777" />
+          <path d="M130 156 L106 144 L112 166 Z M130 156 L154 144 L148 166 Z" fill="#ec4899" />
+          <path d="M126 164 L116 196 M134 164 L144 196" stroke="#db2777" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Side Envelope Button -->
+    <button type="button" class="side-envelope-btn" id="sideEnvelopeBtn">
+      <span class="env-ico">💌</span>
+      <span class="env-lbl">Open Note</span>
+    </button>
+  </section>
+
+  <!-- MESSAGE MODAL -->
+  <div class="modal-backdrop" id="messageModal">
+    <div class="letter-modal-card">
+      <span class="modal-badge" id="modalBadge">💌 Message</span>
+      <p class="modal-msg-text" id="modalMsgText"></p>
+      <button type="button" class="modal-close-btn" id="closeModalBtn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const ENVELOPE_MESSAGES = {
+      1: {
+        badge: '💌 Envelope 1 • Birthday Prayer',
+        text: '“Happy birthday pretty janen tani masadya ka sugad na kaarawan mo, ayaw pag pagutom alaagan mo an sadiri mo. Wish ko saimo tagaan kala ni Lord san dako na pasensya hahaha kag gabayan ka sa tanan na ina himo mo kag pilion mo la na maging masadya perme bisan sa lowest part mo mag pray kala itawag mk saiya tanan na problema mo sya na an bahala.”'
+      },
+      2: {
+        badge: '💖 Envelope 2 • Para kay Janen Putot',
+        text: '“Hi janen putot hahaha gusto ko mag kada sa birthday mo pero dli ako maka kada pero gusto ko mag bawi tani maging masadya ka sugad adi la ako para bunseton ka hahaha”'
+      },
+      3: {
+        badge: '✨ Envelope 3 • Your Wish',
+        text: '“Send me your wish let me hear pleasee pretty janen”'
+      },
+      side: {
+        badge: '💌 Special Note Para Sa’yo',
+        text: '“Sorry kon wara ako sana na time na birthday mo gusto ko man mag kada kaso may ina asikaso pa pero mabawi ako promise sugad amo la anay inin afford ko🫶🏻☺️”'
+      }
+    };
+
+    const PHOTO_FILES = [
+      'pic1.jpg', 'pic2.jpg', 'pic3.jpg',
+      'pic4.jpg', 'pic5.jpg', 'pic6.jpg',
+      'pic7.jpg', 'pic8.jpg', 'pic9.jpg'
+    ];
+
+    const screen1 = document.getElementById('screen1');
+    const screen2 = document.getElementById('screen2');
+    const screen3 = document.getElementById('screen3');
+    const heartBtn = document.getElementById('heartBtn');
+    const progressFill = document.getElementById('progressFill');
+    const progressLabel = document.getElementById('progressLabel');
+    const summonFairiesBtn = document.getElementById('summonFairiesBtn');
+    const fairyOverlay = document.getElementById('fairyOverlay');
+    const messageModal = document.getElementById('messageModal');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalMsgText = document.getElementById('modalMsgText');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const sideEnvelopeBtn = document.getElementById('sideEnvelopeBtn');
+    const photoGrid9 = document.getElementById('photoGrid9');
+
+    // Ambient floating fairies
+    for (let i = 0; i < 4; i++) {
+      const f = document.createElement('div');
+      f.className = 'bg-fairy';
+      f.textContent = '🧚‍♀️✨';
+      f.style.left = `${10 + i * 24}%`;
+      f.style.top = `${16 + (i % 2) * 55}%`;
+      f.style.setProperty('--dur', `${9 + i * 2}s`);
+      document.body.appendChild(f);
+    }
+
+    // Build 3D Tulip SVG for burst particles
+    function getMiniTulipSVG() {
+      return `
+        <svg width="42" height="64" viewBox="0 0 60 90" fill="none">
+          <path d="M30 38 C29 58 31 74 30 88" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M30 68 C16 62 12 48 26 55 Z" fill="#22c55e"/>
+          <path d="M12 14 C12 34 20 42 30 42 C40 42 48 34 48 14 L39 23 L30 10 L21 23 Z" fill="#ec4899" stroke="#ffffff" stroke-width="1.5"/>
+        </svg>
+      `;
+    }
+
+    function spawnTulipsFromHeart(x, y) {
+      for (let i = 0; i < 7; i++) {
+        const el = document.createElement('div');
+        el.className = 'tulip-burst';
+        el.innerHTML = getMiniTulipSVG();
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.4;
+        const dist = 95 + Math.random() * 85;
+        el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * dist - 30}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 90}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1400);
+      }
+    }
+
+    // Stage 1: 10 Heart Presses
+    let pressCount = 0;
+    const MAX_PRESSES = 10;
+
+    heartBtn.addEventListener('click', (e) => {
+      if (pressCount >= MAX_PRESSES) return;
+      pressCount++;
+
+      const rect = heartBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      spawnTulipsFromHeart(cx, cy);
+
+      const newScale = 0.55 + pressCount * 0.115;
+      heartBtn.style.transform = `scale(${newScale.toFixed(2)})`;
+
+      const pct = (pressCount / MAX_PRESSES) * 100;
+      progressFill.style.width = `${pct}%`;
+      progressLabel.textContent = `Presses: ${pressCount} / ${MAX_PRESSES} 🌷`;
+
+      if (pressCount === MAX_PRESSES) {
+        progressLabel.textContent = '10 / 10 Complete! Opening your envelopes... 💌';
+        setTimeout(() => {
+          screen1.classList.remove('active');
+          screen2.classList.add('active');
+        }, 900);
+      }
+    });
+
+    // Stage 2: Three Envelopes
+    const openedSet = new Set();
+    let activeEnvKey = null;
+
+    document.querySelectorAll('.envelope-3d-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const key = card.dataset.env;
+        activeEnvKey = key;
+        openedSet.add(key);
+        card.classList.add('opened');
+        const statusEl = document.getElementById(`statusEnv${key}`);
+        if (statusEl) statusEl.textContent = 'Opened ✓';
+
+        modalBadge.textContent = ENVELOPE_MESSAGES[key].badge;
+        modalMsgText.textContent = ENVELOPE_MESSAGES[key].text;
+        messageModal.classList.add('open');
+
+        if (openedSet.size === 3) {
+          summonFairiesBtn.classList.add('ready');
+        }
+      });
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      messageModal.classList.remove('open');
+    });
+
+    // Stage 2 -> Fairy Magic Swarm -> Stage 3
+    summonFairiesBtn.addEventListener('click', () => {
+      fairyOverlay.classList.add('active');
+
+      for (let i = 0; i < 22; i++) {
+        const fairy = document.createElement('div');
+        fairy.className = 'fairy-swarm-item';
+        fairy.textContent = i % 2 === 0 ? '🧚‍♀️✨' : '🪄💫';
+        fairy.style.left = `${Math.random() * 90}%`;
+        fairy.style.top = `${Math.random() * 88}%`;
+        fairy.style.setProperty('--fx', `${(Math.random() - 0.5) * 180}px`);
+        fairy.style.setProperty('--fy', `${(Math.random() - 0.5) * 180}px`);
+        fairy.style.animationDelay = `${Math.random() * 0.45}s`;
+        fairyOverlay.appendChild(fairy);
+        setTimeout(() => fairy.remove(), 2500);
+      }
+
+      setTimeout(() => {
+        fairyOverlay.classList.remove('active');
+        screen2.classList.remove('active');
+        screen3.classList.add('active');
+      }, 2400);
+    });
+
+    // Stage 3: Render 9 Photo Frames
+    PHOTO_FILES.forEach((src, index) => {
+      const frame = document.createElement('div');
+      frame.className = 'photo-frame-3d';
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `Pretty Janen ${index + 1}`;
+      img.onerror = () => {
+        frame.innerHTML = `
+          <div class="photo-fallback">
+            <span>📸</span>
+            <span>Photo ${index + 1}</span>
+            <span>(${src})</span>
+          </div>
+        `;
+      };
+
+      frame.appendChild(img);
+      photoGrid9.appendChild(frame);
+    });
+
+    // Side Envelope on Screen 3
+    sideEnvelopeBtn.addEventListener('click', () => {
+      modalBadge.textContent = ENVELOPE_MESSAGES.side.badge;
+      modalMsgText.textContent = ENVELOPE_MESSAGES.side.text;
+      messageModal.classList.add('open');
+    });
+  </script>
+</body>
+</html>
